@@ -5,6 +5,6 @@ compatibility: All platforms
 examples:
     -
         name: Default
-        cmd: ‑‑apiusername johndoe ‑‑apikey *****
+        cmd: ‑‑apiusername johndoe ‑‑apikey ***** [--ttl 300]
 ---
 Create the record at [Webnames](/https://www.webnames.ca/).

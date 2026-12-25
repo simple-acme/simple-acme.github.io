@@ -4,11 +4,11 @@ plugin: 966c4c3d-1572-44c7-9134-5e2bc8fa021d
 compatibility: All platforms
 examples:
     -
-        name: Personal access token
-        cmd: '--pat vault://environment/GODADDY_PAT'
+        name: Personal Access Token
+        cmd: '--pat *****'
     -
         name: Classic key and secret (deprecated)
-        cmd: '--apikey vault://environment/GODADDY_API_KEY --apisecret vault://environment/GODADDY_API_SECRET'
+        cmd: '--apikey ***** --apisecret *****'
 ---
 Use this plugin for DNS-01 validation when GoDaddy hosts your DNS records.
 

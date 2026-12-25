@@ -198,6 +198,14 @@
   BaseUri:
     type: "string"
 
+  Credential:
+    UserName:
+      type: "string"
+
+    Password:
+      type: "string"
+      subtype: "secret"
+
   Plugin:
     type: "string"
 
@@ -481,6 +489,10 @@
  description: "Create verification records in GoDaddy DNS"
  type: validation.dns
  options:
+  Pat:
+    type: "string"
+    subtype: "secret"
+
   ApiKey:
     type: "string"
     subtype: "secret"
@@ -874,6 +886,9 @@
   APIOverrideBaseURL:
     type: "string"
 
+  TTL:
+    type: "number"
+
   Plugin:
     type: "string"
 
@@ -1188,6 +1203,9 @@
 
   NewBindingPort:
     type: "number"
+
+  BindingFlags:
+    type: "string[]"
 
   Plugin:
     type: "string"
