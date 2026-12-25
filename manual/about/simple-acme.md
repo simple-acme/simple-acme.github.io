@@ -17,21 +17,10 @@ Even though [Bryan](https://github.com/Bryan-Legend) kindly made me the owner of
 
 Then early 2020 [ZeroSSL](https://zerossl.com/) wanted to take over win-acme, which seemed like a good opportunity at the time. Offers to buy the project had been extended before, but I was wary of scammers looking for a trusted tool to infect with malware. This was a capable team that had legitimate motivation - increasing their market share by ensuring client support for their not-quite-standard API. This was right after the birth of my first daughter, and it seemed like the right moment to throw my maintainer's hat into the ring and spend more time with my family. 
 
-I anyway considered the project mostly done after the major challenges of modernization were mounted, and predicted that Microsoft would soon enough integrate ACME into Windows, making win-acme obsolete. That didn't really work out as planned though. 
+I anyway considered the project mostly done after the major challenges of modernization were mounted, and predicted that Microsoft would soon enough integrate ACME into Windows/IIS, rendering win-acme obsolete. That didn't really work out as planned though. 
 
 ## Keeping things going
-I kept toiling away at the program after the ownership change, out of a sense of loyalty to the users and professional pride as a developer. I've worked on 800+ issues and released 45+ new versions since they "took over". I have no complaints about the people behind ZeroSSL, but at the same time they also haven't contributed anything in terms of code, documentation, infrastructure or support. I dutifully integrated their API, but otherwise they haven't had any influence on the project.
-
-For all intents and purposes, win-acme is very much my personal project, regardless of who started it or who currently owns the repository. I've been carrying the responsibility of fixing bugs and helping users for over 6 years. Statistics show that at the time of writing, some 92% of code (75K lines) and 99% of documentation (5K lines) have been authored by me, most of them polished many times over. 
-
-Not having full control over something this personal bothered me more and more over time. What if ZeroSSL cashed out to some investors who figured that it would be nice to bundle win-acme with some shovelware? Or what if they would one day delete it by mistake? Just these kinds of theoretical scenarios kept me up at night sometimes. I had to act on this while also honoring the original agreement, so I decided to create a fork of my own project.
-
-## simple-acme
-simple-acme is a clone of win-acme version 2.2.9.1, with additional features, enhancements and bug fixes. It's first release (version 2.3.0) picks up right where win-acme left off and is fully backwards compatible. 
-
-The main differentiator is that it actually runs on Linux as well as on Windows. I don't know if there is actually any kind of demand for that, but I've heard some rumblings about shortcomings in certbot and figured that perhaps some people already familiar with win-acme would be happy to not have to learn something else for their WSL or Docker projects. At the very least it was another interesting engineering challenge and justified dropping the "win" part of the name.
-
-Going forwards, this is the version that I will be supporting and working on. I don't expect there to be further releases of win-acme, unless ZeroSSL chooses to continue developing that project separately for themselves. 
+I kept toiling away at the program after the ownership change, out of a sense of loyalty to the users and professional pride as a developer. I worked on 1500+ issues and released 50+ new versions, with ZeroSSL doing nothing but quietly owning the GitHub repository. As my free time came back, my ambitions were to work on a new website and Linux release, but I didn't want to put so much effort into something anymore without also having full control over it. So, I decided to create a fork to both continue my work and honour the agreement. That became `simple-acme`, with its first release in Februari 2025 after about six months of "stealth" development.
 
 Now, how can you be sure that simple-acme is not some kind of elaborate supply chain attack? There is plenty of proof out in the open:
 
@@ -41,7 +30,10 @@ Now, how can you be sure that simple-acme is not some kind of elaborate supply c
 - My [NuGet profile](https://www.nuget.org/profiles/WouterTinus) is the one publishing both the `win-acme` and the `simple-acme` packages. 
 - The same code signing certificate is used to sign both executables.
 
-I propose to you that if all of these were compromised by someone malicious, they wouldn't have to bother creating a whole new website explaining all of this: they could just add their backdoor to the original. And as always anyone is welcome to review the code.
+I propose to you that if all of these were compromised by someone malicious, they wouldn't have to bother creating a whole new website to explaining all of this: they could just add their backdoor to the original. And as always anyone is welcome to review the code.
+
+## Coming full circle
+Without a year after the launch of simple-acme as the 'spiritual successor' of win-acme, ZeroSSL got back in touch we reached a mutually beneficial agreement. While remaining the sole owner of the `simple-acme` project, at the same time we're using that technology to also provide existing users of the more well-known `win-acme` project with upgrades and support. After about two-and-a-half years without any updates, the first release of win-acme based on simple-acme was published in [November 2026](https://github.com/win-acme/win-acme/releases#release-v2.4.1).
 
 ## Do me a favor and ★
-What I give up with this fork is mainly the 5000+ stars that the original project managed to accumulate on GitHub, the large majority under my stewardship. My personal goal is to get simple-acme up to the same level, so please add one by clicking the ★ button at the [repository](https://github.com/simple-acme/simple-acme).
+What I give up with this fork is mainly the 5900+ stars that the original project managed to accumulate on GitHub, the large majority under my stewardship. My personal goal is to get simple-acme up to the same level, so please add one by clicking the ★ button at the [repository](https://github.com/simple-acme/simple-acme).

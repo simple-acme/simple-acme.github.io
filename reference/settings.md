@@ -21,10 +21,12 @@ this purpose.
 {% include settings.html settings=site.data.settings2.proxy title='Proxy' remove='Proxy' %}
 {% include settings.html settings=site.data.settings2.cache title='Cache' remove='Cache' %}
 {% include settings.html settings=site.data.settings2.scheduledtask title='Scheduled task' remove='ScheduledTask' %}
-{% include settings.html settings=site.data.settings2.notification title='Notifications' remove='Notification' %}
+{% include settings.html settings=site.data.settings2.notification title='Notification' remove='Notification' %}
+{% include settings.html settings=site.data.settings2.email title='Notification (email)' remove='Notification.Email' %}
+{% include settings.html settings=site.data.settings2.script title='Notification (script)' remove='Notification.Script' %}
 {% include settings.html settings=site.data.settings2.security title='Security' remove='Security' %}
 {% include settings.html settings=site.data.settings2.proxy title='Proxy' remove='Proxy' %}
-{% include settings.html settings=site.data.settings2.script title='Script' remove='Script' %}
+{% include settings.html settings=site.data.settings2.script2 title='Script' remove='Script' %}
 {% include settings.html settings=site.data.settings2.validation title='Validation' remove='Validation' %}
 {% include settings.html settings=site.data.settings2.order title='Order' remove='Order' %}
 {% include settings.html settings=site.data.settings2.csr title='CSR' remove='Csr' %}

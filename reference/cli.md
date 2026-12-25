@@ -8,9 +8,11 @@ Here are all the command line arguments the program accepts.
   before proceeding with unattended use.
 - Arguments documented as such: `‑‑foo [‑‑bar baz|qux]` mean that `‑‑foo` is only 
 applicable when `‑‑bar` is set to `baz` or `qux`.
-- Arguments that start with a `-` should be **double** escaped to be properly parsed. 
-For example if your literal value for `‑‑key` needs to be `-foo` then typing `‑‑key "-foo"` 
-will fail. Instead you need to type `‑‑key "\"-foo\""`.
+- To escape an argument starting with a special character like <code>--foo</code>, you can:
+  - Everywhere: use <code>‑‑name=--foo</code>. 
+  - PowerShell 7: use <code>‑‑name '\"--foo\"'</code> or <code>‑‑name ``\"--foo``\"</code>. 
+  - PowerShell 5 you can also use <code>‑‑name '\\\"--foo\\\"'</code>. 
+  - Windows console: use <code>‑‑name \"\\\"--foo\\\"\"</code> or <code>‑‑name \\\"--foo\\\"</code>.
 
 # Main
 These are the main arguments used to control the programs unattended operation.

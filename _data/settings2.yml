@@ -35,6 +35,7 @@ cache:
   - Cache.DeleteStaleFilesDays
   - Cache.ProtectionMode
 scheduledtask:
+  - ScheduledTask.RenewalPercentage
   - ScheduledTask.RenewalDays
   - ScheduledTask.RenewalDaysRange
   - ScheduledTask.RenewalDisableServerSchedule
@@ -64,7 +65,7 @@ security:
   - Security.EncryptConfig
   - Security.FriendlyNameDateTimeStamp
   - Security.AllowDangerousCertificateReparse
-script:
+script2:
   - Script.Timeout
   - Script.PowershellExecutablePath
 source:
@@ -72,17 +73,20 @@ source:
 validation:
   - Validation.DefaultValidation
   - Validation.DefaultValidationMode
-  - Validation.DisableMultiThreading
-  - Validation.ParallelBatchSize
-  - Validation.CleanupFolders
-  - Validation.PreValidateDns
-  - Validation.PreValidateDnsRetryCount
-  - Validation.PreValidateDnsRetryInterval
-  - Validation.PreValidateDnsLocal
-  - Validation.DnsPropagationDelay
-  - Validation.AllowDnsSubstitution
-  - Validation.DnsServers
-  - Validation.Ftp.UseGnuTls
+  - Validation.Dns.Servers
+  - Validation.Dns.TryAuthoritativeServers
+  - Validation.Dns.PreValidation.Enabled
+  - Validation.Dns.PreValidation.RetryCount
+  - Validation.Dns.PreValidation.RetryInterval
+  - Validation.Dns.PreValidation.CheckLocal
+  - Validation.Dns.Substitution.Enabled
+  - Validation.Dns.PropagationDelay
+  - Validation.Http.CleanupFolders
+  - Validation.Http.Ftp.UseGnuTls
+  - Validation.Http.SelfHosting.Port
+  - Validation.Tls.SelfHosting.Port
+  - Validation.Parallelism.Enabled
+  - Validation.Parallelism.BatchSize
 order:
   - Order.DefaultOrder
   - Order.DefaultValidDays

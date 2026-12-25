@@ -3,10 +3,10 @@
  arguments:
   -
    name: baseuri
-   description: "Address of the ACME server to use. The default endpoint can be modified in settings.json."
+   description: "Address of the ACME server to use. The default endpoint can be modified in <code>settings.json</code>."
   -
    name: test
-   description: "Enables testing behaviours in the program which may help with troubleshooting. By default this also switches the ‑‑baseuri to the ACME test endpoint. The default endpoint for test mode can be modified in settings.json."
+   description: "Enables testing behaviours in the program which may help with troubleshooting. By default this also switches the <code>‑‑baseuri</code> to the ACME test endpoint. The default endpoint for test mode can be modified in <code>settings.json</code>."
   -
    name: verbose
    description: "Print additional log messages to console for troubleshooting and bug reports."
@@ -24,7 +24,7 @@
    description: "Renew any certificates that are due. This argument is used by the scheduled task. Note that it's not possible to change certificate properties and renew at the same time."
   -
    name: force
-   description: "[‑‑renew] Always execute the renewal, disregarding the validity of the current certificates and the prefered schedule."
+   description: "<code>[‑‑renew]</code> Always execute the renewal, disregarding the validity of the current certificates and the prefered schedule."
   -
    name: nocache
    description: "Bypass the cache on certificate requests. Applies to both new requests and renewals."
@@ -33,59 +33,59 @@
    description: "Create an ACME service account without creating a certificate."
   -
    name: cancel
-   description: "Cancel renewal specified by the ‑‑friendlyname or ‑‑id arguments."
+   description: "Cancel renewal specified by the <code>‑‑friendlyname</code> or <code>‑‑id</code> arguments."
   -
    name: revoke
-   description: "Revoke the most recently issued certificate for the renewal specified by the ‑‑friendlyname or ‑‑id arguments."
+   description: "Revoke the most recently issued certificate for the renewal specified by the <code>‑‑friendlyname</code> or <code>‑‑id</code> arguments."
   -
    name: list
    description: "List all created renewals in unattended mode."
   -
    name: encrypt
-   description: "Rewrites all renewal information using current EncryptConfig setting"
+   description: "Rewrites all renewal information using current setting for <code>Security.EncryptConfig</code>"
   -
    name: id
-   description: "[‑‑source|‑‑cancel|‑‑renew|‑‑revoke] Id of a new or existing renewal, can be used to override the default when creating a new renewal or to specify a specific renewal for other commands."
+   description: "<code>[‑‑source|‑‑cancel|‑‑renew|‑‑revoke]</code> Identifier of a new or existing renewal, can be used to override the default when creating a new renewal or to specify a specific renewal for other commands. To escape an argument starting with a special character like <code>-foo</code>, use <code>‑‑name=-foo</code>. On PowerShell 7 you can also use <code>‑‑name '\"-foo\"'</code> or <code>‑‑name ``\"-foo``\"</code>. On PowerShell 5 you can also use <code>‑‑name '\\\"-foo\\\"'</code>. In the regular terminal can use <code>‑‑name \"\\\"-foo\\\"\"</code> or <code>‑‑name \\\"-foo\\\"</code>. "
   -
    name: friendlyname
-   description: "[‑‑source|‑‑cancel|‑‑renew|‑‑revoke] Friendly name of a new or existing renewal, can be used to override the default when creating a new renewal or to specify a specific renewal for other commands. In the latter case a pattern might be used. You may use a <code>*</code> for a range of any characters and a <code>?</code> for any single character. For example: the pattern <code>example.*</code> will match <code>example.net</code> and <code>example.com</code> (but not <code>my.example.com</code>) and the pattern <code>?.example.com</code> will match <code>a.example.com</code> and <code>b.example.com</code> (but not <code>www.example.com</code>). Note that multiple patterns can be combined by comma seperating them."
+   description: "<code>[‑‑source|‑‑cancel|‑‑renew|‑‑revoke]</code> Friendly name of a new or existing renewal, can be used to override the default when creating a new renewal or to specify a specific renewal for other commands. In the latter case a pattern might be used. You may use a <code>*</code> for a range of any characters and a <code>?</code> for any single character. For example: the pattern <code>example.*</code> will match <code>example.net</code> and <code>example.com</code> (but not <code>my.example.com</code>) and the pattern <code>?.example.com</code> will match <code>a.example.com</code> and <code>b.example.com</code> (but not <code>www.example.com</code>). Note that multiple patterns can be combined by comma seperating them."
   -
    name: source
    description: "Specify which source plugin to run, bypassing the main menu and triggering unattended mode."
   -
    name: validation
-   description: "Specify which validation plugin to run. If none is specified, SelfHosting validation will be chosen as the default."
+   description: "Specify which validation plugin to run. If none is specified, the default is decided by <code>settings.json</code> in <code>Validation.DefaultValidation</code>."
   -
    name: validationmode
-   description: "Specify which validation mode to use. HTTP-01 is the default."
+   description: "Specify which validation mode to use. If none is specified, the default is decided by <code>settings.json</code> in <code>Validation.DefaultValidationMode</code>."
   -
    name: order
-   description: "Specify which order plugin to use. Single is the default."
+   description: "Specify which order plugin to use. If none is specified, the default is decided by <code>settings.json</code> in <code>Order.DefaultOrder</code>."
   -
    name: csr
-   description: "Specify which CSR plugin to use. RSA is the default."
+   description: "Specify which CSR plugin to use. If none is specified, the default is decided by <code>settings.json</code> in <code>Csr.DefaultCsr</code>."
   -
    name: store
-   description: "Specify which store plugin to use. CertificateStore is the default. This may be a comma-separated list."
+   description: "Specify which store plugin to use. This may be a comma-separated list. If none is specified, the default is decided by <code>settings.json</code> in <code>Store.DefaultStore</code>."
   -
    name: installation
-   description: "Specify which installation plugins to use (if any). This may be a comma-separated list."
+   description: "Specify which installation plugins to use (if any). This may be a comma-separated list. If none is specified and the <code>‑‑source</code> is <code>iis</code> the default installation plugin is also IIS. Otherwise it is decided by <code>settings.json</code> in <code>Installation.DefaultInstallation</code>."
   -
    name: profile
-   description: "Specify which certificate profile to use."
+   description: "Specify which certificate profile to use. If none is specified, the default is decided by <code>settings.json</code> in <code>Acme.CertificateProfile</code>."
   -
    name: vaultstore
    description: "Store a new value in the secret vault, or overwrite an existing one."
   -
    name: vaultkey
-   description: "Key to target for vault commands. This should be in the format like vault://json/mysecret."
+   description: "Key to target for vault commands. This should be in the format like <code>vault://json/mysecret</code>."
   -
    name: vaultsecret
    description: "Secret to save in the vault."
    secret: true
   -
    name: globalvalidation
-   description: "Create a new global validation option to store in the validation.json file. This will override any other validation options specified at the renewal level."
+   description: "Create a new global validation option to store in the <code>validation.json</code> file. This will override any other validation options specified at the renewal level."
   -
    name: globalvalidationpriority
    description: "Set priority for the new/updated global validation setting."
@@ -94,7 +94,7 @@
    description: "Set pattern for a new global validation setting, or repeat a previously input pattern to replace/update the validation settings."
   -
    name: closeonfinish
-   description: "[‑‑test] Close the application when complete, which usually does not happen when test mode is active. Useful to test unattended operation."
+   description: "<code>[‑‑test]</code> Close the application when complete, which usually does not happen when test mode is active. Useful to test unattended operation."
   -
    name: hidehttps
    description: "Hide sites that have existing https bindings from interactive mode."
@@ -119,11 +119,11 @@
    description: "Key identifier to use for external account binding."
   -
    name: eab-key
-   description: "Key to use for external account binding. Must be base64url encoded."
+   description: "Key to use for external account binding. Must be base64url encoded. To escape an argument starting with a special character like <code>-foo</code>, use <code>‑‑name=-foo</code>. On PowerShell 7 you can also use <code>‑‑name '\"-foo\"'</code> or <code>‑‑name ``\"-foo``\"</code>. On PowerShell 5 you can also use <code>‑‑name '\\\"-foo\\\"'</code>. In the regular terminal can use <code>‑‑name \"\\\"-foo\\\"\"</code> or <code>‑‑name \\\"-foo\\\"</code>. "
    secret: true
   -
    name: eab-algorithm
-   description: "Algorithm to use for external account binding. Valid values are HS256 (default), HS384, and HS512."
+   description: "Algorithm to use for external account binding. Valid values are <code>HS256</code> (default), <code>HS384</code>, and <code>HS512</code>."
   -
    name: account
    description: "Optionally provide a name for the account. Using different names for different renewals enables you to managed multiple accounts for a single ACME endpoint. Unless you have a specific need to do this, we recommend to not use this."
@@ -186,7 +186,7 @@
    description: "Exclude host names from the certificate. This may be a comma-separated list."
   -
    name: host-type
-   description: "Specify which types of bindings to consider. May be set to http, ftp or both (comma separated)"
+   description: "Specify which types of bindings to consider. May be set to <code>http</code>, <code>ftp</code> or both (comma separated)"
    default: "http"
 
 -
@@ -226,13 +226,13 @@
    description: "Specify IIS site to use for handling validation requests. This will be used to choose the web root path."
   -
    name: webroot
-   description: "Root path of the website. Note that /.well-known/acme-challenge/ will be appended automatically. Use ‑‑challengeroot instead if you do not want this to happen, e.g. to use a credential with limited access."
+   description: "Root path of the website. Note that <code>/.well-known/acme-challenge/</code> will be appended automatically. Use <code>‑‑challengeroot</code> instead if you do not want this to happen, e.g. to use a credential with limited access."
   -
    name: challengeroot
-   description: "Root path for the /.well-known/acme-challenge/ folder for this domain."
+   description: "Root path for the <code>/.well-known/acme-challenge/</code> folder for this domain."
   -
    name: manualtargetisiis
-   description: "Copy default web.config to the .well-known directory."
+   description: "Copy default web.config to the <code>/.well-known/</code> directory."
 
 -
  name: Self-hosting
@@ -262,13 +262,13 @@
    secret: true
   -
    name: webroot
-   description: "Root path of the website. Note that /.well-known/acme-challenge/ will be appended automatically. Use ‑‑challengeroot instead if you do not want this to happen, e.g. to use a credential with limited access."
+   description: "Root path of the website. Note that <code>/.well-known/acme-challenge/</code> will be appended automatically. Use <code>‑‑challengeroot</code> instead if you do not want this to happen, e.g. to use a credential with limited access."
   -
    name: challengeroot
-   description: "Root path for the /.well-known/acme-challenge/ folder for this domain."
+   description: "Root path for the <code>/.well-known/acme-challenge/</code> folder for this domain."
   -
    name: manualtargetisiis
-   description: "Copy default web.config to the .well-known directory."
+   description: "Copy default web.config to the <code>/.well-known/</code> directory."
 
 -
  name: REST request
@@ -299,13 +299,13 @@
    secret: true
   -
    name: webroot
-   description: "Root path of the website. Note that /.well-known/acme-challenge/ will be appended automatically. Use ‑‑challengeroot instead if you do not want this to happen, e.g. to use a credential with limited access."
+   description: "Root path of the website. Note that <code>/.well-known/acme-challenge/</code> will be appended automatically. Use <code>‑‑challengeroot</code> instead if you do not want this to happen, e.g. to use a credential with limited access."
   -
    name: challengeroot
-   description: "Root path for the /.well-known/acme-challenge/ folder for this domain."
+   description: "Root path for the <code>/.well-known/acme-challenge/</code> folder for this domain."
   -
    name: manualtargetisiis
-   description: "Copy default web.config to the .well-known directory."
+   description: "Copy default web.config to the <code>/.well-known/</code> directory."
 
 -
  name: WebDav
@@ -322,13 +322,13 @@
    secret: true
   -
    name: webroot
-   description: "Root path of the website. Note that /.well-known/acme-challenge/ will be appended automatically. Use ‑‑challengeroot instead if you do not want this to happen, e.g. to use a credential with limited access."
+   description: "Root path of the website. Note that <code>/.well-known/acme-challenge/</code> will be appended automatically. Use <code>‑‑challengeroot</code> instead if you do not want this to happen, e.g. to use a credential with limited access."
   -
    name: challengeroot
-   description: "Root path for the /.well-known/acme-challenge/ folder for this domain."
+   description: "Root path for the <code>/.well-known/acme-challenge/</code> folder for this domain."
   -
    name: manualtargetisiis
-   description: "Copy default web.config to the .well-known directory."
+   description: "Copy default web.config to the <code>/.well-known/</code> directory."
 
 -
  name: Custom script
@@ -338,22 +338,22 @@
  arguments:
   -
    name: validationscript
-   description: "Path to script that handles both preparation and cleanup, depending on its parameters. If this parameter is provided then ‑‑ValidationPrepareScript and ‑‑ValidationCleanupScript are ignored."
+   description: "Path to script that handles both preparation and cleanup, depending on its parameters. If this parameter is provided then <code>‑‑ValidationPrepareScript</code> and <code>‑‑ValidationCleanupScript</code> are ignored."
   -
    name: validationpreparescript
    description: "Script that prepares to handle the validation challenge."
   -
    name: validationpreparescriptarguments
-   description: "Arguments passed to the preparation script. If not specified these will be \"create {Identifier} {RecordName} {Token}\" for DNS challenges or \"prepare {Identifier} {Path} {Token}\" for HTTP challenges."
+   description: "Arguments passed to the preparation script. If not specified these will be <code>create {Identifier} {RecordName} {Token}</code> for DNS challenges or <code>prepare {Identifier} {Path} {Token}</code> for HTTP challenges."
   -
    name: validationcleanupscript
    description: "Script that cleans up after validation has completed."
   -
    name: validationcleanupscriptarguments
-   description: "Arguments passed to the cleanup script. If not specified these will be \"delete {Identifier} {RecordName} {Token}\" for DNS challenges or \"cleanup {Identifier} {Path} {Token}\" for HTTP challenges."
+   description: "Arguments passed to the cleanup script. If not specified these will be <code>delete {Identifier} {RecordName} {Token}</code> for DNS challenges or <code>cleanup {Identifier} {Path} {Token}</code> for HTTP challenges."
   -
    name: validationscriptparallelism
-   description: "Configure parallelism mode. 0 is fully serial (default), 1 allows multiple preparations to run simultaneously, 2 allows multiple validations to run simultaneously and 3 is a combination of both forms of parallelism."
+   description: "Configure parallelism mode. <code>0</code> is fully serial (default), <code>1</code> allows multiple preparations to run simultaneously, <code>2</code> allows multiple validations to run simultaneously and <code>3</code> is a combination of both forms of parallelism."
 
 -
  name: acme-dns
@@ -364,6 +364,13 @@
   -
    name: acmednsserver
    description: "Root URI of the acme-dns service"
+  -
+   name: username
+   description: "Basic Authentication username for the acme-dns server"
+  -
+   name: password
+   description: "Basic Authentication password for the acme-dns server"
+   secret: true
 
 -
  name: Aliyun
@@ -544,8 +551,13 @@
  condition: "--validation godaddy"
  arguments:
   -
+   name: pat
+   description: "GoDaddy personal access token for Domains v3 (domains.domain:read and domains.dns:update). Use instead of ‑‑apikey and ‑‑apisecret."
+   secret: true
+  -
    name: apikey
    description: "GoDaddy API key."
+   secret: true
   -
    name: apisecret
    description: "GoDaddy API secret."
@@ -577,9 +589,6 @@
   -
    name: hetznerzoneid
    description: "OPTIONAL: ID of zone the record is associated with."
-  -
-   name: usehetznercloud
-   description: "Use the Hetzner Cloud API."
 
 -
  name: HuaWeiCloud
@@ -723,9 +732,6 @@
  condition: "--validation simply"
  arguments:
   -
-   name: account
-   description: "Simply Account."
-  -
    name: apikey
    description: "Simply API key."
    secret: true
@@ -778,6 +784,9 @@
   -
    name: apioverridebaseurl
    description: "Webnames API Base URL Override (leave blank except for testing/debugging)"
+  -
+   name: ttl
+   description: "TTL in seconds to use when creating TXT record. Note that only the following values are supported: 300 (default), 900, 1800, 2700, 3600, 7200, 10800, 14400, 18000, 21600."
 
 -
  name: Self-hosting
@@ -797,16 +806,16 @@
  arguments:
   -
    name: certificatestore
-   description: "This setting can be used to save the certificate in a specific store. By default it will go to 'WebHosting' store on modern versions of Windows."
+   description: "This setting can be used to save the certificate in a specific store. By default it will go the store defined by <code>settings.json</code> in <code>Store.CertificateStore.DefaultStore</code>."
   -
    name: keepexisting
    description: "While renewing, do not remove the previous certificate."
   -
    name: acl-fullcontrol
-   description: "List of additional principals (besides the owners of the store) that should get full control permissions on the private key of the certificate. Will not work when <code>UseNextGenerationCryptoApi</code> is set to <code>true</code>."
+   description: "List of additional principals (besides the owners of the store) that should get full control permissions on the private key of the certificate. Might not work when <code>UseNextGenerationCryptoApi</code> is set to <code>true</code>."
   -
    name: acl-read
-   description: "List of additional principals (besides the owners of the store) that should get read permissions on the private key of the certificate. Will not work when <code>UseNextGenerationCryptoApi</code> is set to <code>true</code>."
+   description: "List of additional principals (besides the owners of the store) that should get read permissions on the private key of the certificate. Might not work when <code>UseNextGenerationCryptoApi</code> is set to <code>true</code>."
 
 -
  name: PEM files
@@ -816,13 +825,13 @@
  arguments:
   -
    name: pemfilespath
-   description: ".pem files are exported to this folder."
+   description: "Path to the folder where <code>.pem</code> files are exported."
   -
    name: pemfilesname
-   description: "Prefix to use for the .pem files, defaults to the common name."
+   description: "Prefix to use for the <code>.pem</code> files, defaults to the common name."
   -
    name: pempassword
-   description: "Password to set for the private key .pem file."
+   description: "Password to set for the private key <code>.pem</code> file."
    secret: true
 
 -
@@ -833,13 +842,13 @@
  arguments:
   -
    name: pfxfilepath
-   description: "Path to write the .pfx file to."
+   description: "Path to write the <code>.pfx</code> file to."
   -
    name: pfxfilename
-   description: "Prefix to use for the .pfx file, defaults to the common name."
+   description: "Prefix to use for the <code>.pfx</code> file, defaults to the common name."
   -
    name: pfxpassword
-   description: "Password to set for .pfx file exported to the folder."
+   description: "Password to set for the <code>.pfx</code> file exported to the folder."
    secret: true
 
 -
@@ -850,10 +859,10 @@
  arguments:
   -
    name: p7bfilepath
-   description: "Path to write the .p7b file to."
+   description: "Path to write the <code>.p7b</code> file to."
   -
    name: p7bfilename
-   description: "Prefix to use for the .p7b file, defaults to the common name."
+   description: "Prefix to use for the <code>.p7b</code> file, defaults to the common name."
 
 -
  name: Central Certificate Store
@@ -866,7 +875,7 @@
    description: "Location of the IIS Central Certificate Store."
   -
    name: pfxpassword
-   description: "Password to set for .pfx files exported to the IIS Central Certificate Store."
+   description: "Password to set for <code>.pfx</code> files exported to the IIS Central Certificate Store."
    secret: true
 
 -
@@ -920,7 +929,7 @@
  arguments:
   -
    name: script
-   description: "Path to script file to run after retrieving the certificate. This may be any executable file or a Powershell (.ps1) script."
+   description: "Path to script file to run after retrieving the certificate. This may be any executable file or script like Powershell (<code>.ps1</code>) or Bash (<code>.sh</code>)."
   -
    name: scriptparameters
    description: "Parameters for the script to run after retrieving the certificate. Refer to <a href='/reference/plugins/installation/script'>/reference/plugins/installation/script</a> for further instructions."
@@ -936,8 +945,11 @@
    description: "Specify site to install new bindings to. Defaults to the source if that is an IIS site."
   -
    name: sslport
-   description: "Port number to use for newly created HTTPS bindings. Defaults to 443."
+   description: "Port number to use for newly created HTTPS bindings. Defaults to <code>443</code>."
   -
    name: sslipaddress
-   description: "IP address to use for newly created HTTPS bindings. Defaults to *."
+   description: "IP address to use for newly created HTTPS bindings. Defaults to <code>*</code>."
+  -
+   name: iisbindingflags
+   description: "Flags to apply to IIS bindings. Valid options are <code>None</code>, <code>DisableHTTP2</code>, <code>DisableOCSPStp</code>, <code>DisableQUIC</code>, <code>DisableTLS13</code>, <code>DisableLegacyTLS</code> and <code>NegotiateClientCert</code>. Multiple values may be comma separated. Defaults to settings.json (<code>Installation.IIS.BindingFlags</code>)."
 

@@ -2,7 +2,7 @@
 layout: plugin
 plugin: 1c77b3a4-5310-4c46-92c6-00d866e84d6b
 settings:
-    - Validation.CleanupFolders
+    - Validation.Http.CleanupFolders
 compatibility: All platforms
 examples:
     -
