@@ -13,7 +13,8 @@ examples:
 This plugins manages bindings in the Microsoft IIS web server.
 
 ### HTTP binding update algorithm
-- Existing HTTPS bindings in *any* web site linked to the previous certificate are updated to use the new certificate.
+- Existing HTTPS bindings in *any* web site linked to the previous certificate are updated to use the new certificate when their hostname matches at least one identifier in the new certificate.
+  Bindings using the previous certificate with hostnames that do not match the new identifiers are left unchanged and reported as warnings. The previous certificate is then retained in the store because it is still in use.
 - Hosts names which are determined to not yet have been covered by any existing binding, will be processed further.
   - All existing HTTPS bindings in *source* site whose hostnames match with the new certificate are updated 
     to use the new certificate. This happens even if they are using certificates issued by other authorities. 
@@ -45,6 +46,8 @@ This plugins manages bindings in the Microsoft IIS web server.
 
 ### Installing to multiple sites
 Due to the logic described above, it's never required to configure the IIS 
-installation step more than once to ensure successful renewal of all bindings, regardless
-of how many different sites you have. However, if you have a complicated scenario,
-you may need to manually tune the bindings to your wishes after the initial run. 
+installation step more than once to ensure successful renewal of all bindings whose
+hostnames match the new certificate, regardless of how many different sites you have.
+Bindings with non-matching hostnames are not updated automatically and may need to be
+changed manually. If you have a complicated scenario, you may also need to manually
+tune the bindings to your wishes after the initial run.
