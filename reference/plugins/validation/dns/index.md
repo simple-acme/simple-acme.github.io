@@ -1,12 +1,13 @@
 ---
 settings:
-    - Validation.PreValidateDns
-    - Validation.PreValidateDnsRetryCount
-    - Validation.PreValidateDnsRetryInterval
-    - Validation.PreValidateDnsLocal
-    - Validation.DnsPropagationDelay
-    - Validation.AllowDnsSubstitution
-    - Validation.DnsServers
+    - Validation.Dns.Servers
+    - Validation.Dns.TryAuthoritativeServers
+    - Validation.Dns.PreValidation.Enabled
+    - Validation.Dns.PreValidation.RetryCount
+    - Validation.Dns.PreValidation.RetryInterval
+    - Validation.Dns.PreValidation.CheckLocal
+    - Validation.Dns.Substitution.Enabled
+    - Validation.Dns.PropagationDelay
 ---
 # DNS validation
 DNS validation works as follows:

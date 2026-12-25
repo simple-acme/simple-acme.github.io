@@ -65,7 +65,7 @@ security:
   - Security.EncryptConfig
   - Security.FriendlyNameDateTimeStamp
   - Security.AllowDangerousCertificateReparse
-script:
+script2:
   - Script.Timeout
   - Script.PowershellExecutablePath
 source:

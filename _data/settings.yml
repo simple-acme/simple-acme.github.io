@@ -480,7 +480,7 @@ Validation:
           <a href=\"/reference/plugins/validation/dns/acme-dns\">acme-dns</a> is based on this principle, but the same trick can be applied to any of the <a href=\"/reference/plugins/validation/dns/\">DNS plugins</a>. Set this value to <code>false</code> to disable the feature."
 
         warning:
-          "Note that for the program to understand your DNS setup, the <code>CNAME</code> record will have to visible to it. If you have a complicated DNS setup with an internal-facing \"split brain\" that is lacking the relevant records, you can let simple-acme use a public DNS server like <code>1.1.1.1</code> instead of your system server using the <code>DnsServers</code> setting."
+          "Note that for the program to understand your DNS setup, the <code>CNAME</code> record will have to visible to it. If you have a complicated DNS setup with an internal-facing \"split brain\" that is lacking the relevant records, you can let simple-acme use a public DNS server like <code>1.1.1.1</code> instead of your system server using the <code>Servers</code> setting."
 
     PropagationDelay:
       type: "number"

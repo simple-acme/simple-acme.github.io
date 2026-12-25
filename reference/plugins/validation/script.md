@@ -6,7 +6,8 @@ arguments:
 settings:
     - Script.PowershellExecutablePath
     - Script.Timeout
-    - Validation.DisableMultiThreading
+    - Validation.Parallelism.Enabled
+    - Validation.Parallelism.BatchSize
 compatibility: All platforms
 examples:
     -
@@ -88,7 +89,7 @@ You can use `‑‑validationscriptparallelism` to specify if your script suppor
 
 <div class="callout-block callout-block-warning pb-1 mt-3">
     <div class="content">
-        <p>This only has any effect when <code>DisableParallelism</code> is set to <code>false</code></p>
+        <p>This only has any effect when <code>Validation.Parallelism.Enabled</code> is set to <code>true</code></p>
     </div>
 </div>
 

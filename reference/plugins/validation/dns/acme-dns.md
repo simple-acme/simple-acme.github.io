@@ -5,7 +5,10 @@ compatibility: All platforms
 examples:
     - 
         name: Typical
-        cmd: '[‑‑acmednsserver https://acme-dns.example.com/]'   
+        cmd: '‑‑acmednsserver https://acme-dns.example.com/'   
+    - 
+        name: Authenticated
+        cmd: '‑‑acmednsserver https://acme-dns.example.com/ --username abc --password *****'  
 ---
 Use an [acme-dns](https://github.com/joohoi/acme-dns) server to handle the validation records. The plugin will ask you to choose an endpoint to use. 
 
